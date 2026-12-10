@@ -2694,7 +2694,8 @@ export const connectToSQLite = async (
 			filename: normaliseSQLiteUrl(credentials.url, 'bun'),
 		});
 
-		const db = drizzle({ client });
+		// a client of its own: drizzle() needs `safeIntegers`, the queries below expect numbers
+		const db = drizzle({ connection: { adapter: 'sqlite', filename: normaliseSQLiteUrl(credentials.url, 'bun') } });
 		const migrateFn = async (config: MigrationConfig) => {
 			return migrate(db, config);
 		};
